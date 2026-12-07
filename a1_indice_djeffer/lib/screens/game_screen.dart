@@ -35,7 +35,11 @@ class _GameScreenState extends State<GameScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [_buildHud()],
+                      children: [
+                        _buildHud(),
+                        _buildAcoes(),
+                        CustomPaint(painter: _GamePainter(_game)),
+                      ],
                     ),
                   ),
                 ),
@@ -180,4 +184,31 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
+}
+
+class _GamePainter extends CustomPainter {
+  final Game game;
+
+  _GamePainter(this.game);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white54
+      ..style = PaintingStyle.fill
+      ..strokeWidth = 2;
+
+    for (final asteroide in game.asteroides) {
+      canvas.drawRect(asteroide.rect, paint);
+    }
+
+    for (final projetil in game.projeteis) {
+      canvas.drawRect(projetil.rect, paint);
+    }
+
+    canvas.drawRect(game.nave.rect, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

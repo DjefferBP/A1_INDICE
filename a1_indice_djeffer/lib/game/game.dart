@@ -183,11 +183,13 @@ class Game extends ChangeNotifier {
   void moverNaveDireita() {
     final double novoX = (nave.pos.dx + 50).clamp(0.0, tela.width - 20);
     nave.pos += Offset(novoX, 0);
+    notifyListeners();
   }
 
   void moverNaveEsquerda() {
     final double novoX = (nave.pos.dx - 50).clamp(0.0, tela.width - 20);
     nave.pos += Offset(novoX, 0);
+    notifyListeners();
   }
 
   void atirar() {
@@ -195,6 +197,7 @@ class Game extends ChangeNotifier {
     final projetil = Projetil(Offset(nave.pos.dx, dy));
 
     projeteis.add(projetil);
+    notifyListeners();
   }
 
   void _finalizar() {
