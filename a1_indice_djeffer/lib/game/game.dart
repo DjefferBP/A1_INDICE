@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 class Game extends ChangeNotifier {
   final List<Asteroide> asteroides = [];
   final List<Projetil> projeteis = [];
-  final Nave nave;
+  late final Nave nave;
   final Size tela;
 
   late Ticker _ticker;
@@ -23,9 +23,7 @@ class Game extends ChangeNotifier {
   Duration _ultimo = Duration.zero;
   Duration _ultimoSpawn = Duration.zero;
 
-  Game(this.nave, {required this.tela}) {
-    _comecar();
-  }
+  Game({required this.tela});
 
   int vidas = 3;
   bool ehFimDeJogo = false;
@@ -215,5 +213,10 @@ class Game extends ChangeNotifier {
   void _gameOver() {
     ehFimDeJogo = true;
     _finalizar();
+  }
+
+  void comecar() {
+    if (_ticker.isActive) return;
+    _comecar();
   }
 }

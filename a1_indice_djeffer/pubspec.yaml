@@ -61,9 +61,14 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/background/*.jpg
-    - assets/logo/*.png
-    - assets/sprites/*.jpg
+    - assets/background/galaxia.jpg
+    - assets/background/splash.jpg
+    - assets/logo/logo.png
+    - assets/sprites/asteroide_1.png
+    - assets/sprites/asteroide_2.png
+    - assets/sprites/asteroide_3.png
+    - assets/sprites/nave_vertical.png
+    - assets/sprites/projetil.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
