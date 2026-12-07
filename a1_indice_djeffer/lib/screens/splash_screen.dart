@@ -24,34 +24,39 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: Image.asset("assets/background/splash.jpg")),
-          SafeArea(
-            child: Padding(
-              padding: EdgeInsets.all(30),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: 200,
-                      height: 200,
-                      child: Image.asset("assets/logo/logo.png"),
+          Positioned.fill(
+            child: Image.asset(
+              "assets/background/splash.jpg",
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(30),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 200,
+                    height: 200,
+                    child: Image.asset("assets/logo/logo.png"),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    "Destrua os asteroides",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w200,
+                      color: AppColors.brancoAzulado,
                     ),
-                    SizedBox(height: 10),
-                    Text(
-                      "Destrua os asteroides",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w200,
-                        color: AppColors.brancoAzulado,
-                      ),
-                    ),
-                    SizedBox(height: 30),
-                    CircularProgressIndicator(color: AppColors.brancoAzulado),
-                  ],
-                ),
+                  ),
+                  SizedBox(height: 30),
+                  CircularProgressIndicator(color: AppColors.brancoAzulado),
+                ],
               ),
             ),
           ),

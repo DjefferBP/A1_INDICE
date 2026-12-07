@@ -11,102 +11,98 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   late final Game _game;
+  bool loading = true;
 
   @override
   void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _game = Game(tela: MediaQuery.of(context).size);
+      setState(() {
+        loading = false;
+      });
+    });
+
     super.initState();
-    _game = Game(tela: MediaQuery.of(context).size);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(child: Image.asset("assets/background/galaxia.jpg")),
-          AnimatedBuilder(
-            animation: _game,
-            builder: (context, child) {
-              return SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(30),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _buildHud(),
-                        _buildAcoes(),
-                        CustomPaint(painter: _GamePainter(_game)),
-                      ],
+      body: loading
+          ? Center(
+              child: CircularProgressIndicator(color: AppColors.pretoAzulado),
+            )
+          : AnimatedBuilder(
+              animation: _game,
+              builder: (context, child) => Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      "assets/background/galaxia.jpg",
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
                     ),
                   ),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+                  SizedBox(height: 100, child: _buildHud()),
+                  SizedBox(height: 50, child: _buildAcoes()),
+                  CustomPaint(painter: _GamePainter(_game)),
+                ],
+              ),
+            ),
     );
   }
 
   Widget _buildHud() {
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          border: BoxBorder.all(color: AppColors.azul, width: 2),
-          borderRadius: BorderRadius.circular(10),
-          color: AppColors.pretoAzulado,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildPause(),
-              _buildInfo(
-                "PONTOS",
-                Text(
-                  "${_game.pontos}",
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: AppColors.brancoAzulado,
-                    fontWeight: FontWeight.w400,
-                  ),
+    return Container(
+      decoration: BoxDecoration(
+        border: BoxBorder.all(color: AppColors.azul, width: 2),
+        borderRadius: BorderRadius.circular(10),
+        color: AppColors.pretoAzulado,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildPause(),
+            _buildInfo(
+              "PONTOS",
+              Text(
+                "${_game.pontos}",
+                style: TextStyle(
+                  fontSize: 20,
+                  color: AppColors.brancoAzulado,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
-              _buildInfo(
-                "NÍVEL",
-                Text(
-                  "${_game.nivel}",
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: AppColors.brancoAzulado,
-                    fontWeight: FontWeight.w400,
-                  ),
+            ),
+            _buildInfo(
+              "NÍVEL",
+              Text(
+                "${_game.nivel}",
+                style: TextStyle(
+                  fontSize: 20,
+                  color: AppColors.brancoAzulado,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
+            ),
 
-              _buildInfo(
-                "VIDAS",
-                Row(
-                  children: [
-                    for (int i = 1; i <= 3; i++)
-                      Icon(
-                        Icons.heart_broken,
-                        size: 30,
-                        color: i <= _game.vidas
-                            ? Colors.red
-                            : Colors.transparent,
-                      ),
-                  ],
-                ),
+            _buildInfo(
+              "VIDAS",
+              Row(
+                children: [
+                  for (int i = 1; i <= 3; i++)
+                    Icon(
+                      Icons.heart_broken,
+                      size: 30,
+                      color: i <= _game.vidas ? Colors.red : Colors.transparent,
+                    ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -140,47 +136,43 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Widget _buildAcoes() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: SizedBox(
-        width: double.infinity,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              onPressed: () => _game.moverNaveDireita(),
-              icon: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.pretoAzulado,
-                  border: BoxBorder.all(color: AppColors.azul),
-                ),
-                alignment: Alignment.center,
-                padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-                child: Icon(
-                  Icons.arrow_right,
-                  size: 20,
-                  color: AppColors.brancoAzulado,
-                ),
+    return SizedBox(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          IconButton(
+            onPressed: () => _game.moverNaveDireita(),
+            icon: Container(
+              decoration: BoxDecoration(
+                color: AppColors.pretoAzulado,
+                border: BoxBorder.all(color: AppColors.azul),
+              ),
+              alignment: Alignment.center,
+              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+              child: Icon(
+                Icons.arrow_right,
+                size: 20,
+                color: AppColors.brancoAzulado,
               ),
             ),
-            IconButton(
-              onPressed: () => _game.moverNaveEsquerda(),
-              icon: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.pretoAzulado,
-                  border: BoxBorder.all(color: AppColors.azul),
-                ),
-                alignment: Alignment.center,
-                padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-                child: Icon(
-                  Icons.arrow_left,
-                  size: 20,
-                  color: AppColors.brancoAzulado,
-                ),
+          ),
+          IconButton(
+            onPressed: () => _game.moverNaveEsquerda(),
+            icon: Container(
+              decoration: BoxDecoration(
+                color: AppColors.pretoAzulado,
+                border: BoxBorder.all(color: AppColors.azul),
+              ),
+              alignment: Alignment.center,
+              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+              child: Icon(
+                Icons.arrow_left,
+                size: 20,
+                color: AppColors.brancoAzulado,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

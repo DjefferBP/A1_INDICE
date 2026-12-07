@@ -23,7 +23,10 @@ class Game extends ChangeNotifier {
   Duration _ultimo = Duration.zero;
   Duration _ultimoSpawn = Duration.zero;
 
-  Game({required this.tela});
+  Game({required this.tela}) {
+    nave = Nave(Offset(tela.width / 2, 0 + 20));
+    comecar();
+  }
 
   int vidas = 3;
   bool ehFimDeJogo = false;
@@ -219,7 +222,6 @@ class Game extends ChangeNotifier {
   }
 
   void comecar() {
-    if (_ticker.isActive) return;
     _comecar();
   }
 }
